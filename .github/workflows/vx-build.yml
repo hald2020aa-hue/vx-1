@@ -75,9 +75,10 @@ jobs:
             echo "run: ${GITHUB_SERVER_URL}/${R}/actions/runs/${GITHUB_RUN_ID}"
             echo "status: ${S}"
             echo "---- errors ----"
-            grep -nE "^e: |error:|FAILED|What went wrong|Execution failed|AAPT|Caused by" build.log 2>/dev/null | head -n 80
-            echo "---- tail ----"
-            tail -n 120 build.log 2>/dev/null
+            grep -n -A25 "What went wrong" build.log 2>/dev/null | head -n 120
+            grep -nE "^e: |error:|AAPT|Caused by" build.log 2>/dev/null | head -n 60
+            echo "---- tail (stack frames removed) ----"
+            grep -vE "^\s+at " build.log 2>/dev/null | tail -n 80
           } > status.txt
           gh api "repos/${R}/git/refs" -f ref=refs/heads/build-logs -f sha="${GITHUB_SHA}" >/dev/null 2>&1 || true
           SHA=$(gh api "repos/${R}/contents/status.txt?ref=build-logs" --jq .sha 2>/dev/null || true)
