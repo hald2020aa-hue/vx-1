@@ -1,0 +1,100 @@
+name: vx build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # First run only: the repo holds just the Neon patch; fetch the matching upstream source and apply it.
+      - name: Bootstrap source (upstream YTDLnis + Neon patch)
+        if: hashFiles('app/build.gradle') == ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/deniscerri/ytdlnis.git /tmp/up
+          cat vx-patch/p*.txt > /tmp/vx.patch
+          cd /tmp/up
+          base=""
+          for c in $(git rev-list --max-count=400 HEAD); do
+            git checkout -qf "$c"
+            if git apply --check /tmp/vx.patch 2>/dev/null; then base="$c"; break; fi
+          done
+          [ -n "$base" ] || { echo "no upstream commit accepts the patch"; exit 1; }
+          echo "Upstream base commit: $base"
+          git apply /tmp/vx.patch
+          cd "$GITHUB_WORKSPACE"
+          cp -r .github /tmp/keep-github
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          tar -C /tmp/up --exclude=.git --exclude=.github -cf - . | tar -xf -
+          mkdir -p .github && cp -r /tmp/keep-github/. .github/
+          echo "Upstream base: $base" > UPSTREAM_BASE.txt
+          git config user.name "vx-bot"
+          git config user.email "vx-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Import YTDLnis ($base) with Neon Dark UI"
+          git push origin HEAD:main
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: temurin
+          cache: gradle
+
+      - name: Build debug APKs
+        shell: bash
+        run: |
+          set +e
+          touch local.properties
+          chmod +x gradlew
+          ./gradlew assembleGithubDebug --stacktrace --no-daemon > build.log 2>&1
+          echo $? > build.status
+          tail -n 40 build.log
+
+      - name: Publish build status to build-logs branch
+        if: always()
+        shell: bash
+        run: |
+          R="${GITHUB_REPOSITORY}"
+          S=$(cat build.status 2>/dev/null || echo "no-build")
+          {
+            echo "run: ${GITHUB_SERVER_URL}/${R}/actions/runs/${GITHUB_RUN_ID}"
+            echo "status: ${S}"
+            echo "---- errors ----"
+            grep -nE "^e: |error:|FAILED|What went wrong|Execution failed|AAPT|Caused by" build.log 2>/dev/null | head -n 80
+            echo "---- tail ----"
+            tail -n 120 build.log 2>/dev/null
+          } > status.txt
+          gh api "repos/${R}/git/refs" -f ref=refs/heads/build-logs -f sha="${GITHUB_SHA}" >/dev/null 2>&1 || true
+          SHA=$(gh api "repos/${R}/contents/status.txt?ref=build-logs" --jq .sha 2>/dev/null || true)
+          gh api -X PUT "repos/${R}/contents/status.txt" -f message="build ${GITHUB_RUN_NUMBER}: ${S}" \
+            -f content="$(base64 -w0 status.txt)" -f branch=build-logs ${SHA:+-f sha="$SHA"} >/dev/null
+
+      - name: Upload APKs
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ytdlnis-neon-apks
+          path: app/build/outputs/apk/**/*.apk
+
+      - name: Create release
+        if: success()
+        shell: bash
+        run: |
+          TAG="neon-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" --target "$(git rev-parse HEAD)" --title "YTDLnis Neon ($TAG)" \
+            --notes "Neon Dark UI build (debug-signed)." \
+            $(find app/build/outputs/apk -name '*.apk')
