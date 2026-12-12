@@ -1,0 +1,349 @@
+diff --git a/app/src/main/res/values/colors_neon.xml b/app/src/main/res/values/colors_neon.xml
+new file mode 100644
+index 0000000..e4c3a89
+--- /dev/null
++++ b/app/src/main/res/values/colors_neon.xml
+@@ -0,0 +1,54 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Neon Dark identity (vx redesign). One source of truth for every neon colour. -->
++<resources>
++    <color name="neon_void">#FF07040E</color>
++    <color name="neon_base">#FF0C0716</color>
++    <color name="neon_red">#FFFF2D6F</color>
++    <color name="neon_red_deep">#FFC2134F</color>
++    <color name="neon_pink">#FFFF4FD8</color>
++    <color name="neon_violet">#FFA64DFF</color>
++    <color name="neon_violet_deep">#FF5B21B6</color>
++    <color name="neon_lilac">#FFE5D4FF</color>
++    <color name="neon_text">#FFF6EEFF</color>
++    <color name="neon_text_muted">#FFB9A8D4</color>
++
++    <!-- glass layers -->
++    <color name="neon_glass">#C2190E2C</color>
++    <color name="neon_glass_high">#D9241440</color>
++    <color name="neon_glass_stroke">#806B3FD0</color>
++    <color name="neon_glass_stroke_hot">#B3FF2D6F</color>
++
++    <!-- Material 3 roles -->
++    <color name="neon_primary">#FFFF2D6F</color>
++    <color name="neon_onPrimary">#FFFFFFFF</color>
++    <color name="neon_primaryContainer">#FF6A0F3A</color>
++    <color name="neon_onPrimaryContainer">#FFFFD9E4</color>
++    <color name="neon_secondary">#FFB77BFF</color>
++    <color name="neon_onSecondary">#FF2A0B52</color>
++    <color name="neon_secondaryContainer">#FF8A1448</color>
++    <color name="neon_onSecondaryContainer">#FFFFE3EC</color>
++    <color name="neon_tertiary">#FFFF6BDF</color>
++    <color name="neon_onTertiary">#FF4A0040</color>
++    <color name="neon_tertiaryContainer">#FF5E1253</color>
++    <color name="neon_onTertiaryContainer">#FFFFD7F3</color>
++    <color name="neon_error">#FFFF6B6B</color>
++    <color name="neon_onError">#FF450008</color>
++    <color name="neon_errorContainer">#FF7A1020</color>
++    <color name="neon_onErrorContainer">#FFFFDAD8</color>
++    <color name="neon_surface">#FF0C0716</color>
++    <color name="neon_onSurface">#FFF6EEFF</color>
++    <color name="neon_surfaceVariant">#FF2A1C40</color>
++    <color name="neon_onSurfaceVariant">#FFC9B8E2</color>
++    <color name="neon_outline">#FF7A55B8</color>
++    <color name="neon_outlineVariant">#FF3E2A60</color>
++    <color name="neon_inverseSurface">#FFF6EEFF</color>
++    <color name="neon_inverseOnSurface">#FF1A1028</color>
++    <color name="neon_inversePrimary">#FFB0124A</color>
++    <color name="neon_surfaceContainerLowest">#FF07040E</color>
++    <color name="neon_surfaceContainerLow">#FF130B21</color>
++    <color name="neon_surfaceContainer">#FF190F2B</color>
++    <color name="neon_surfaceContainerHigh">#FF211437</color>
++    <color name="neon_surfaceContainerHighest">#FF2A1A45</color>
++    <color name="neon_surfaceBright">#FF33204F</color>
++    <color name="neon_surfaceDim">#FF07040E</color>
++</resources>
+diff --git a/app/src/main/res/values/strings_neon.xml b/app/src/main/res/values/strings_neon.xml
+new file mode 100644
+index 0000000..9c75df0
+--- /dev/null
++++ b/app/src/main/res/values/strings_neon.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="neon_logo_ytdl" translatable="false">YTDL</string>
++    <string name="neon_logo_nis" translatable="false">nis</string>
++    <string name="neon">Neon</string>
++    <string name="neon_home_empty_title">Start downloading</string>
++    <string name="neon_home_empty_subtitle">Search for videos or paste a link to download</string>
++</resources>
+diff --git a/app/src/main/res/values/styles.xml b/app/src/main/res/values/styles.xml
+index b53e5da..c7180dc 100644
+--- a/app/src/main/res/values/styles.xml
++++ b/app/src/main/res/values/styles.xml
+@@ -114,4 +114,48 @@
+         <item name="android:textSize">0sp</item>
+     </style>
+ 
++    <!-- vx redesign: "More" rows -->
++    <style name="NeonMoreRow">
++        <item name="android:layout_width">match_parent</item>
++        <item name="android:layout_height">wrap_content</item>
++        <item name="android:minHeight">68dp</item>
++        <item name="android:orientation">horizontal</item>
++        <item name="android:gravity">center_vertical</item>
++        <item name="android:paddingStart">12dp</item>
++        <item name="android:paddingEnd">16dp</item>
++        <item name="android:paddingVertical">10dp</item>
++        <item name="android:clickable">true</item>
++        <item name="android:focusable">true</item>
++        <item name="android:background">?android:attr/selectableItemBackground</item>
++    </style>
++
++    <style name="NeonMoreIcon">
++        <item name="android:layout_width">46dp</item>
++        <item name="android:layout_height">46dp</item>
++        <item name="android:padding">11dp</item>
++        <item name="android:background">@drawable/bg_neon_icon_tile</item>
++        <item name="tint">?attr/colorTertiary</item>
++        <item name="android:scaleType">fitCenter</item>
++    </style>
++
++    <style name="NeonMoreLabel">
++        <item name="android:layout_width">0dp</item>
++        <item name="android:layout_height">wrap_content</item>
++        <item name="android:layout_weight">1</item>
++        <item name="android:layout_marginHorizontal">16dp</item>
++        <item name="android:textSize">17sp</item>
++        <item name="android:textStyle">bold</item>
++        <item name="android:textColor">?attr/colorOnSurface</item>
++        <item name="android:textAlignment">viewStart</item>
++        <item name="android:textDirection">locale</item>
++        <item name="android:maxLines">2</item>
++        <item name="android:ellipsize">end</item>
++        <item name="android:breakStrategy">balanced</item>
++    </style>
++
++    <style name="NeonMoreChevron">
++        <item name="android:layout_width">22dp</item>
++        <item name="android:layout_height">22dp</item>
++        <item name="android:src">@drawable/ic_neon_chevron</item>
++    </style>
+ </resources>
+diff --git a/app/src/main/res/values/themes.xml b/app/src/main/res/values/themes.xml
+index 8164076..3ab4e0d 100644
+--- a/app/src/main/res/values/themes.xml
++++ b/app/src/main/res/values/themes.xml
+@@ -15,6 +15,10 @@
+         <item name="snackbarStyle">@style/snackBarStyle</item>
+         <item name="preferenceTheme">@style/PreferenceTheme</item>
+         <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
++        <item name="neonThemeEnabled">false</item>
++        <item name="neonNavMargin">0dp</item>
++        <item name="neonCardStrokeWidth">0dp</item>
++        <item name="neonCardStrokeColor">?attr/colorPrimary</item>
+     </style>
+ 
+     <style name="Theme.Red" parent="BaseTheme">
+diff --git a/app/src/main/res/values/themes_neon.xml b/app/src/main/res/values/themes_neon.xml
+new file mode 100644
+index 0000000..c2b1425
+--- /dev/null
++++ b/app/src/main/res/values/themes_neon.xml
+@@ -0,0 +1,185 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  vx redesign – Neon Dark theme.
++  Always dark (ThemeUtil forces night mode while this accent is active), so it is
++  declared once here and inherited by values-night.
++-->
++<resources xmlns:tools="http://schemas.android.com/tools">
++
++    <style name="Theme.Neon" parent="Theme.Material3Expressive.Dark.NoActionBar">
++        <!-- behaviour copied from BaseTheme so nothing functional changes -->
++        <item name="viewInflaterClass">com.deniscerri.ytdl.util.IncognitoViewInflater</item>
++        <item name="alertDialogTheme">@style/ThemeOverlay.Neon.Dialog</item>
++        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Neon.Dialog</item>
++        <item name="dialogCornerRadius">28dp</item>
++        <item name="windowActionModeOverlay">true</item>
++        <item name="actionBarTheme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
++        <item name="switchPreferenceCompatStyle">@style/Preference.SwitchPreferenceCompat.Material3</item>
++        <item name="snackbarStyle">@style/snackBarStyle</item>
++        <item name="preferenceTheme">@style/PreferenceTheme</item>
++        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
++
++        <!-- window & system bars -->
++        <item name="android:windowBackground">@drawable/bg_neon_window</item>
++        <item name="android:statusBarColor">@android:color/transparent</item>
++        <item name="android:navigationBarColor">@color/neon_void</item>
++        <item name="android:windowLightStatusBar">false</item>
++        <item name="android:windowLightNavigationBar" tools:ignore="NewApi">false</item>
++
++        <!-- colour roles -->
++        <item name="colorPrimary">@color/neon_primary</item>
++        <item name="colorOnPrimary">@color/neon_onPrimary</item>
++        <item name="colorPrimaryContainer">@color/neon_primaryContainer</item>
++        <item name="colorOnPrimaryContainer">@color/neon_onPrimaryContainer</item>
++        <item name="colorSecondary">@color/neon_secondary</item>
++        <item name="colorOnSecondary">@color/neon_onSecondary</item>
++        <item name="colorSecondaryContainer">@color/neon_secondaryContainer</item>
++        <item name="colorOnSecondaryContainer">@color/neon_onSecondaryContainer</item>
++        <item name="colorTertiary">@color/neon_tertiary</item>
++        <item name="colorOnTertiary">@color/neon_onTertiary</item>
++        <item name="colorTertiaryContainer">@color/neon_tertiaryContainer</item>
++        <item name="colorOnTertiaryContainer">@color/neon_onTertiaryContainer</item>
++        <item name="colorError">@color/neon_error</item>
++        <item name="colorOnError">@color/neon_onError</item>
++        <item name="colorErrorContainer">@color/neon_errorContainer</item>
++        <item name="colorOnErrorContainer">@color/neon_onErrorContainer</item>
++        <item name="android:colorBackground">@color/neon_base</item>
++        <item name="colorOnBackground">@color/neon_onSurface</item>
++        <item name="colorSurface">@color/neon_surface</item>
++        <item name="colorOnSurface">@color/neon_onSurface</item>
++        <item name="colorSurfaceVariant">@color/neon_surfaceVariant</item>
++        <item name="colorOnSurfaceVariant">@color/neon_onSurfaceVariant</item>
++        <item name="colorOutline">@color/neon_outline</item>
++        <item name="colorOutlineVariant">@color/neon_outlineVariant</item>
++        <item name="colorSurfaceInverse">@color/neon_inverseSurface</item>
++        <item name="colorOnSurfaceInverse">@color/neon_inverseOnSurface</item>
++        <item name="colorPrimaryInverse">@color/neon_inversePrimary</item>
++        <item name="colorSurfaceContainerLowest">@color/neon_surfaceContainerLowest</item>
++        <item name="colorSurfaceContainerLow">@color/neon_surfaceContainerLow</item>
++        <item name="colorSurfaceContainer">@color/neon_surfaceContainer</item>
++        <item name="colorSurfaceContainerHigh">@color/neon_surfaceContainerHigh</item>
++        <item name="colorSurfaceContainerHighest">@color/neon_surfaceContainerHighest</item>
++        <item name="colorSurfaceBright">@color/neon_surfaceBright</item>
++        <item name="colorSurfaceDim">@color/neon_surfaceDim</item>
++
++        <!-- component defaults -->
++        <item name="materialCardViewStyle">@style/Widget.Neon.Card</item>
++        <item name="bottomNavigationStyle">@style/Widget.Neon.BottomNavigation</item>
++        <item name="navigationRailStyle">@style/Widget.Neon.NavigationRail</item>
++        <item name="tabStyle">@style/Widget.Neon.TabLayout</item>
++        <item name="appBarLayoutStyle">@style/Widget.Neon.AppBarLayout</item>
++        <item name="materialSearchBarStyle">@style/Widget.Neon.SearchBar</item>
++        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Neon.BottomSheetDialog</item>
++        <item name="extendedFloatingActionButtonStyle">@style/Widget.Neon.ExtendedFab</item>
++
++        <!-- pill chips / rounded inputs, like the reference screens -->
++        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Neon.Pill</item>
++        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.Neon.Field</item>
++
++        <!-- vx flags -->
++        <item name="neonThemeEnabled">true</item>
++        <item name="neonNavMargin">14dp</item>
++        <item name="neonCardStrokeWidth">1dp</item>
++        <item name="neonCardStrokeColor">@color/neon_glass_stroke_hot</item>
++    </style>
++
++    <!-- shapes -->
++    <style name="ShapeAppearance.Neon.Card" parent="ShapeAppearance.Material3.Corner.Large">
++        <item name="cornerFamily">rounded</item>
++        <item name="cornerSize">22dp</item>
++    </style>
++
++    <style name="ShapeAppearance.Neon.Field" parent="ShapeAppearance.Material3.Corner.Medium">
++        <item name="cornerFamily">rounded</item>
++        <item name="cornerSize">16dp</item>
++    </style>
++
++    <style name="ShapeAppearance.Neon.Pill" parent="ShapeAppearance.Material3.Corner.Full">
++        <item name="cornerFamily">rounded</item>
++        <item name="cornerSize">50%</item>
++    </style>
++
++    <!-- glass card: translucent violet fill + thin neon edge -->
++    <style name="Widget.Neon.Card" parent="Widget.Material3.CardView.Outlined">
++        <item name="cardBackgroundColor">@color/neon_glass</item>
++        <item name="strokeColor">@color/neon_glass_stroke</item>
++        <item name="strokeWidth">1dp</item>
++        <item name="shapeAppearance">@style/ShapeAppearance.Neon.Card</item>
++        <item name="cardElevation">0dp</item>
++    </style>
++
++    <!-- floating pill navigation bar -->
++    <style name="Widget.Neon.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
++        <item name="android:background">@drawable/bg_neon_nav</item>
++        <item name="backgroundTint">@null</item>
++        <item name="elevation">0dp</item>
++        <item name="itemIconTint">@color/neon_nav_item</item>
++        <item name="itemTextColor">@color/neon_nav_item</item>
++        <item name="itemActiveIndicatorStyle">@style/Widget.Neon.NavIndicator</item>
++        <item name="itemRippleColor">#33FF2D6F</item>
++    </style>
++
++    <style name="Widget.Neon.NavigationRail" parent="Widget.Material3.NavigationRailView">
++        <item name="android:background">@drawable/bg_neon_rail</item>
++        <item name="backgroundTint">@null</item>
++        <item name="elevation">0dp</item>
++        <item name="itemIconTint">@color/neon_nav_item</item>
++        <item name="itemTextColor">@color/neon_nav_item</item>
++        <item name="itemActiveIndicatorStyle">@style/Widget.Neon.NavIndicator</item>
++        <item name="itemRippleColor">#33FF2D6F</item>
++    </style>
++
++    <style name="Widget.Neon.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
++        <item name="android:color">@color/neon_red_deep</item>
++        <item name="shapeAppearance">@style/ShapeAppearance.Neon.Pill</item>
++    </style>
++
++    <!-- pill tabs like the queue reference -->
++    <style name="Widget.Neon.TabLayout" parent="Widget.Material3.TabLayout">
++        <item name="android:background">@android:color/transparent</item>
++        <item name="tabIndicator">@drawable/neon_tab_indicator</item>
++        <item name="tabIndicatorColor">@color/neon_red_deep</item>
++        <item name="tabIndicatorGravity">stretch</item>
++        <item name="tabIndicatorFullWidth">true</item>
++        <item name="tabIndicatorAnimationMode">elastic</item>
++        <item name="tabTextColor">@color/neon_tab_text</item>
++        <item name="tabSelectedTextColor">@color/neon_text</item>
++        <item name="tabRippleColor">#33FF2D6F</item>
++    </style>
++
++    <style name="Widget.Neon.AppBarLayout" parent="Widget.Material3.AppBarLayout">
++        <item name="android:background">@android:color/transparent</item>
++    </style>
++
++    <style name="Widget.Neon.SearchBar" parent="Widget.Material3.SearchBar">
++        <item name="backgroundTint">@color/neon_glass_high</item>
++        <item name="strokeColor">@color/neon_glass_stroke_hot</item>
++        <item name="strokeWidth">1dp</item>
++    </style>
++
++    <style name="Widget.Neon.ExtendedFab" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
++        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Neon.Pill</item>
++    </style>
++
++    <!-- dialogs & sheets keep the glass look -->
++    <style name="ThemeOverlay.Neon.Dialog" parent="ThemeOverlay.Material3Expressive.MaterialAlertDialog">
++        <item name="colorSurfaceContainerHigh">@color/neon_surfaceContainerHigh</item>
++    </style>
++
++    <style name="ThemeOverlay.Neon.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
++        <item name="bottomSheetStyle">@style/Widget.Neon.BottomSheet</item>
++        <item name="android:navigationBarColor">@color/neon_surfaceContainerLow</item>
++    </style>
++
++    <style name="Widget.Neon.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
++        <item name="backgroundTint">@color/neon_surfaceContainerLow</item>
++        <item name="shapeAppearance">@style/ShapeAppearance.Neon.Sheet</item>
++    </style>
++
++    <style name="ShapeAppearance.Neon.Sheet" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
++        <item name="cornerSizeTopLeft">30dp</item>
++        <item name="cornerSizeTopRight">30dp</item>
++        <item name="cornerSizeBottomLeft">0dp</item>
++        <item name="cornerSizeBottomRight">0dp</item>
++    </style>
++</resources>
+diff --git a/app/src/main/res/xml/general_preferences.xml b/app/src/main/res/xml/general_preferences.xml
+index 8a7f517..4db6be0 100644
+--- a/app/src/main/res/xml/general_preferences.xml
++++ b/app/src/main/res/xml/general_preferences.xml
+@@ -30,9 +30,9 @@
+             android:entries="@array/accents"
+             android:entryValues="@array/accents_values"
+             android:icon="@drawable/baseline_color_lens_24"
+-            app:defaultValue="blue"
++            app:defaultValue="neon"
+             app:key="theme_accent"
+-            app:summary="Blue"
++            app:summary="Neon"
+             app:title="@string/accents" />
+ 
+         <SwitchPreferenceCompat
