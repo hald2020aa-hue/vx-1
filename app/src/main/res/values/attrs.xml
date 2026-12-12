@@ -1,0 +1,13 @@
+<resources>
+    <integer name="grid_size">1</integer>
+    <bool name="isTablet">false</bool>
+    <bool name="is_right_to_left">false</bool>
+    <bool name="uses_side_nav">false</bool>
+
+    <!-- vx redesign: true only inside Theme.Neon -->
+    <attr name="neonThemeEnabled" format="boolean" />
+    <!-- floating navigation bar margin (0dp outside the neon theme) -->
+    <attr name="neonNavMargin" format="dimension" />
+    <attr name="neonCardStrokeWidth" format="dimension" />
+    <attr name="neonCardStrokeColor" format="color" />
+</resources>

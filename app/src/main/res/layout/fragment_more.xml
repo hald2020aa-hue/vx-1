@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- vx redesign: "More" screen. IDs are unchanged so MoreFragment keeps every action. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="vertical"
+            tools:ignore="MissingConstraints">
+
+            <include
+                layout="@layout/neon_logo_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="20dp" />
+
+            <ImageView
+                android:id="@+id/app_icon"
+                android:layout_width="150dp"
+                android:layout_height="130dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="18dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_neon_hero_more" />
+
+            <LinearLayout
+                android:id="@+id/terminal"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/terminal">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_terminal" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/terminal" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/logs"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/logs">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_baseline_file_open_24" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/logs" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/command_templates"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/command_templates">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_layers_24" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/command_templates" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/downloads"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/downloads">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_downloads" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/downloads" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/download_queue"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/download_queue">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_downloading_24" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/download_queue" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cookies"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/cookies">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_cookie_24" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/cookies" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/observe_sources"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/observe_sources">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/baseline_calendar_month_24" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/observe_sources" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/terminate"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/kill_app">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_power" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/kill_app" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginHorizontal="28dp"
+                android:layout_marginVertical="20dp"
+                android:background="@drawable/neon_divider_glow" />
+
+            <LinearLayout
+                android:id="@+id/settings"
+                style="@style/NeonMoreRow"
+                android:contentDescription="@string/settings">
+                <ImageView
+                    style="@style/NeonMoreIcon"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_settings" />
+                <TextView
+                    style="@style/NeonMoreLabel"
+                    android:text="@string/settings" />
+                <ImageView
+                    style="@style/NeonMoreChevron"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</FrameLayout>

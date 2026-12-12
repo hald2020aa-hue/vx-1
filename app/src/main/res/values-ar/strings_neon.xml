@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="neon">نيون</string>
+    <string name="neon_home_empty_title">ابدأ بتنزيل المحتوى</string>
+    <string name="neon_home_empty_subtitle">ابحث عن الفيديوهات أو ألصق رابطًا للتنزيل</string>
+</resources>

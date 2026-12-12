@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="neon_logo_ytdl" translatable="false">YTDL</string>
+    <string name="neon_logo_nis" translatable="false">nis</string>
+    <string name="neon">Neon</string>
+    <string name="neon_home_empty_title">Start downloading</string>
+    <string name="neon_home_empty_subtitle">Search for videos or paste a link to download</string>
+</resources>

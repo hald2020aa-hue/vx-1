@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable YTDLnis wordmark pill. Always LTR because the brand name is Latin. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_neon_logo_pill"
+    android:layoutDirection="ltr"
+    android:importantForAccessibility="noHideDescendants"
+    android:orientation="horizontal"
+    android:paddingHorizontal="18dp"
+    android:paddingVertical="7dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:shadowColor="#AAFF2D6F"
+        android:shadowRadius="12"
+        android:text="@string/neon_logo_ytdl"
+        android:textColor="@color/neon_red"
+        android:textSize="22sp"
+        android:textStyle="bold|italic" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:shadowColor="#88A64DFF"
+        android:shadowRadius="12"
+        android:text="@string/neon_logo_nis"
+        android:textColor="@color/neon_lilac"
+        android:textSize="22sp"
+        android:textStyle="bold|italic" />
+</LinearLayout>
