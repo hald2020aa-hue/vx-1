@@ -1,0 +1,182 @@
+diff --git a/.gitignore b/.gitignore
+index 65510ae..6c25a30 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -11,3 +11,13 @@
+ *.png
+ app/src/main/jniLibs
+ .kotlin
++
++# vx additions
++*.jks
++*.keystore
++keystore.properties
++local.properties
++/app/build
++/app/release
++*.apk
++*.aab
+diff --git a/README_SAROKH.md b/README_SAROKH.md
+new file mode 100644
+index 0000000..4fb0607
+--- /dev/null
++++ b/README_SAROKH.md
+@@ -0,0 +1,8 @@
++# SAROKH S (صاروخ S)
++
++Android media downloader built on [YTDLnis](https://github.com/deniscerri/ytdlnis) (GPL-3.0), original work by Denis Çerri and contributors.
++The yt-dlp / FFmpeg download engine, queue, database and settings are the original ones; this fork redesigns the UI
++("Neon Fusion" design system), adds a compact quick-download sheet and changes branding / package id.
++
++Licence: GPL-3.0-or-later (see LICENSE). Original source: https://github.com/deniscerri/ytdlnis
++See `DEVELOPMENT_CHECKLIST.md` for what is implemented and verified.
+diff --git a/app/build.gradle b/app/build.gradle
+index b942162..b2a0f53 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -45,7 +45,7 @@ android {
+         }
+     }catch(IOException ignored){}
+     defaultConfig {
+-        applicationId "com.deniscerri.ytdl"
++        applicationId "com.sarokhs.downloader"
+         minSdk 24
+         targetSdk 36
+         versionCode versionMajor * 1000000 + versionMinor * 10000 + versionPatch * 100 + versionBuild
+@@ -111,7 +111,8 @@ android {
+ 
+             def abi = output.getFilter(com.android.build.OutputFile.ABI) ?: "universal"
+             if (variant.flavorName == "github") {
+-                output.outputFileName = "YTDLnis-${versionName}-${abi}-${variant.buildType.name}-${variant.flavorName}.apk"
++                // SAROKH S: SAROKH-S-arm64-v8a.apk, SAROKH-S-universal.apk ...
++                output.outputFileName = "SAROKH-S-${abi}.apk"
+             } else {
+                 output.outputFileName = "YTDLnis-${versionName}-${variant.flavorName}-${abi}-${variant.buildType.name}.apk"
+             }
+diff --git a/app/src/github/AndroidManifest.xml b/app/src/github/AndroidManifest.xml
+index 325f372..b9296b1 100644
+--- a/app/src/github/AndroidManifest.xml
++++ b/app/src/github/AndroidManifest.xml
+@@ -1,4 +1,10 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:tools="http://schemas.android.com/tools">
+ <!--    Install YTDLnis packages permission for github releases only, as its an anti feature for F-droid builds. You have to manually install the downloaded apks and then restart the app to apply the changes-->
+     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+-</manifest>
+\ No newline at end of file
++
++    <!-- SAROKH S: launcher / app-info name -->
++    <application
++        android:label="صاروخ S"
++        tools:replace="android:label" />
++</manifest>
+diff --git a/app/src/main/java/com/deniscerri/ytdl/receiver/ShareActivity.kt b/app/src/main/java/com/deniscerri/ytdl/receiver/ShareActivity.kt
+index 87be91c..33395dc 100644
+--- a/app/src/main/java/com/deniscerri/ytdl/receiver/ShareActivity.kt
++++ b/app/src/main/java/com/deniscerri/ytdl/receiver/ShareActivity.kt
+@@ -12,12 +12,14 @@ import android.graphics.drawable.ColorDrawable
+ import android.os.Build
+ import android.os.Bundle
+ import android.provider.Settings
++import android.util.Patterns
+ import android.util.Log
+ import android.view.LayoutInflater
+ import android.view.View
+ import android.view.WindowManager
+ import android.widget.Toast
+ import androidx.core.view.ViewCompat
++import androidx.fragment.app.DialogFragment
+ import androidx.core.view.WindowCompat
+ import androidx.lifecycle.ViewModelProvider
+ import androidx.lifecycle.lifecycleScope
+@@ -36,6 +38,7 @@ import com.deniscerri.ytdl.database.viewmodel.DownloadViewModel
+ import com.deniscerri.ytdl.database.viewmodel.HistoryViewModel
+ import com.deniscerri.ytdl.database.viewmodel.ResultViewModel
+ import com.deniscerri.ytdl.ui.BaseActivity
++import com.deniscerri.ytdl.ui.downloadcard.CompactQuickDownloadSheet
+ import com.deniscerri.ytdl.util.Extensions.extractURL
+ import com.deniscerri.ytdl.util.ThemeUtil
+ import kotlinx.coroutines.CoroutineScope
+@@ -59,6 +62,10 @@ class ShareActivity : BaseActivity() {
+     private lateinit var navController: NavController
+     private var quickDownload by Delegates.notNull<Boolean>()
+ 
++    private companion object {
++        const val COMPACT_TAG = "compactQuickDownload"
++    }
++
+     private lateinit var wm: WindowManager
+     private lateinit var myView: View
+ 
+@@ -198,9 +205,14 @@ class ShareActivity : BaseActivity() {
+ 
+                     downloadCardViewModel.setResultItem(result)
+                     downloadCardViewModel.setDownloadItem(null)
+-                    val bundle = Bundle()
+-                    bundle.putSerializable("type", downloadType)
+-                    navController.setGraph(R.navigation.share_nav_graph, bundle)
++                    val useCompact = sharedPreferences.getBoolean("compact_quick_sheet", true) &&
++                            downloadType != DownloadType.command &&
++                            Patterns.WEB_URL.matcher(inputQuery).matches()
++                    if (useCompact) {
++                        showCompactSheet(downloadType)
++                    } else {
++                        openFullDownloadCard(downloadType)
++                    }
+                 }else{
+                     Toast.makeText(this@ShareActivity, "${getString(R.string.downloading)} $inputQuery", Toast.LENGTH_SHORT).show()
+ 
+@@ -216,6 +228,39 @@ class ShareActivity : BaseActivity() {
+             }
+         }
+     }
++    /** vx: small bottom sheet used for quick downloads from the share menu. */
++    private fun showCompactSheet(type: DownloadType) {
++        runCatching { supportFragmentManager.findFragmentByTag(COMPACT_TAG) as? DialogFragment }.getOrNull()?.dismissAllowingStateLoss()
++        val sheet = CompactQuickDownloadSheet()
++        sheet.arguments = Bundle().apply { putSerializable("type", type) }
++        sheet.show(supportFragmentManager, COMPACT_TAG)
++    }
++
++    /** Opens the original, full download card (all options). */
++    fun openFullDownloadCard(type: DownloadType) {
++        val bundle = Bundle()
++        bundle.putSerializable("type", type)
++        navController.setGraph(R.navigation.share_nav_graph, bundle)
++    }
++
++    fun openPlaylistSelection(resultIDs: LongArray) {
++        val bundle = Bundle()
++        bundle.putLongArray("resultIDs", resultIDs)
++        setGraphWithStart(R.id.selectPlaylistItemsDialog, bundle)
++    }
++
++    fun openDuplicates(duplicates: ArrayList<DownloadViewModel.AlreadyExistsIDs>) {
++        val bundle = Bundle()
++        bundle.putSerializable("duplicates", duplicates)
++        setGraphWithStart(R.id.downloadsAlreadyExistDialog2, bundle)
++    }
++
++    private fun setGraphWithStart(startDestinationId: Int, args: Bundle) {
++        val graph = navController.navInflater.inflate(R.navigation.share_nav_graph)
++        graph.setStartDestination(startDestinationId)
++        navController.setGraph(graph, args)
++    }
++
+     override fun onConfigurationChanged(newConfig: Configuration) {
+         startActivity(Intent(this, MainActivity::class.java))
+         super.onConfigurationChanged(newConfig)
+diff --git a/app/src/main/java/com/deniscerri/ytdl/ui/adapter/HistoryPaginatedAdapter.kt b/app/src/main/java/com/deniscerri/ytdl/ui/adapter/HistoryPaginatedAdapter.kt
+index 1675531..1d1c64c 100644
+--- a/app/src/main/java/com/deniscerri/ytdl/ui/adapter/HistoryPaginatedAdapter.kt
++++ b/app/src/main/java/com/deniscerri/ytdl/ui/adapter/HistoryPaginatedAdapter.kt
+@@ -176,7 +176,7 @@ class HistoryPaginatedAdapter(onItemClickListener: OnItemClickListener, activity
+                 card.strokeWidth = 5
+             } else {
+                 card.isChecked = false
+-                card.strokeWidth = 0
++                card.strokeWidth = com.deniscerri.ytdl.util.ThemeUtil.cardStrokePx(card.context)
+             }
+             val finalFilePresent = filesPresent
+             card.setOnLongClickListener {
