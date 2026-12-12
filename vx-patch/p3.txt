@@ -1,0 +1,545 @@
+diff --git a/app/src/main/res/layout/fragment_more.xml b/app/src/main/res/layout/fragment_more.xml
+index 41b8b19..bedcc54 100644
+--- a/app/src/main/res/layout/fragment_more.xml
++++ b/app/src/main/res/layout/fragment_more.xml
+@@ -1,175 +1,195 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<RelativeLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+-    xmlns:android="http://schemas.android.com/apk/res/android"
++<!-- vx redesign: "More" screen. IDs are unchanged so MoreFragment keeps every action. -->
++<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:tools="http://schemas.android.com/tools"
+     android:layout_width="match_parent"
+-    android:layout_height="wrap_content">
++    android:layout_height="match_parent">
+ 
+-    <ScrollView
++    <androidx.core.widget.NestedScrollView
+         android:layout_width="match_parent"
+-        android:layout_height="match_parent">
++        android:layout_height="match_parent"
++        android:clipToPadding="false"
++        android:paddingBottom="24dp">
+ 
+         <LinearLayout
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+-            android:gravity="top"
++            android:layout_gravity="center_horizontal"
+             android:orientation="vertical"
+             tools:ignore="MissingConstraints">
+ 
+-            <ImageView
+-                android:id="@+id/app_icon"
++            <include
++                layout="@layout/neon_logo_badge"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
++                android:layout_gravity="end"
++                android:layout_marginTop="12dp"
++                android:layout_marginEnd="20dp" />
++
++            <ImageView
++                android:id="@+id/app_icon"
++                android:layout_width="150dp"
++                android:layout_height="130dp"
+                 android:layout_gravity="center"
+-                android:background="@drawable/ic_app_icon"
+-                android:scaleType="center" />
++                android:layout_marginTop="4dp"
++                android:layout_marginBottom="18dp"
++                android:importantForAccessibility="no"
++                android:scaleType="fitCenter"
++                android:src="@drawable/ic_neon_hero_more" />
+ 
+-            <TextView
++            <LinearLayout
+                 android:id="@+id/terminal"
+-                android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:text="@string/terminal"
+-                android:textStyle="bold"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingHorizontal="15dp"
+-                android:paddingVertical="15dp"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                app:drawableStartCompat="@drawable/ic_terminal" />
+-
+-            <TextView
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/terminal">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/ic_terminal" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/terminal" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
++
++            <LinearLayout
+                 android:id="@+id/logs"
+-                android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:text="@string/logs"
+-                android:textStyle="bold"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingHorizontal="15dp"
+-                android:paddingVertical="15dp"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                app:drawableStartCompat="@drawable/ic_baseline_file_open_24" />
+-
+-
+-            <TextView
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/logs">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/ic_baseline_file_open_24" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/logs" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
++
++            <LinearLayout
+                 android:id="@+id/command_templates"
+-                android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                android:paddingVertical="15dp"
+-                android:text="@string/command_templates"
+-                android:textStyle="bold"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingHorizontal="15dp"
+-                app:drawableStartCompat="@drawable/ic_baseline_keyboard_arrow_right_24" />
+-
+-            <TextView
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/command_templates">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/baseline_layers_24" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/command_templates" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
++
++            <LinearLayout
+                 android:id="@+id/downloads"
+-                android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                android:paddingVertical="15dp"
+-                android:text="@string/downloads"
+-                android:textStyle="bold"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingHorizontal="15dp"
+-                app:drawableTint="?android:colorAccent"
+-                app:drawableStartCompat="@drawable/ic_downloads" />
+-
+-            <TextView
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/downloads">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/ic_downloads" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/downloads" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
++
++            <LinearLayout
+                 android:id="@+id/download_queue"
+-                android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                android:paddingVertical="15dp"
+-                android:text="@string/download_queue"
+-                android:textStyle="bold"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingHorizontal="15dp"
+-                app:drawableTint="?android:colorAccent"
+-                app:drawableStartCompat="@drawable/baseline_downloading_24" />
+-
+-            <TextView
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/download_queue">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/baseline_downloading_24" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/download_queue" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
++
++            <LinearLayout
+                 android:id="@+id/cookies"
+-                android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                android:paddingVertical="15dp"
+-                android:text="@string/cookies"
+-                android:textStyle="bold"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingHorizontal="15dp"
+-                app:drawableStartCompat="@drawable/baseline_cookie_24" />
+-
+-            <TextView
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/cookies">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/baseline_cookie_24" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/cookies" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
++
++            <LinearLayout
+                 android:id="@+id/observe_sources"
+-                android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                android:paddingVertical="15dp"
+-                android:text="@string/observe_sources"
+-                android:textStyle="bold"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingHorizontal="15dp"
+-                app:drawableStartCompat="@drawable/baseline_calendar_month_24" />
+-
+-            <TextView
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/observe_sources">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/baseline_calendar_month_24" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/observe_sources" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
++
++            <LinearLayout
+                 android:id="@+id/terminate"
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/kill_app">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/ic_power" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/kill_app" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
++
++            <View
+                 android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingVertical="15dp"
+-                android:text="@string/kill_app"
+-                android:textStyle="bold"
+-                android:paddingHorizontal="15dp"
+-                app:drawableStartCompat="@drawable/ic_power" />
+-
+-
+-            <Space
+-                android:layout_width="match_parent"
+-                android:layout_height="16dp" />
++                android:layout_height="2dp"
++                android:layout_marginHorizontal="28dp"
++                android:layout_marginVertical="20dp"
++                android:background="@drawable/neon_divider_glow" />
+ 
+-            <TextView
++            <LinearLayout
+                 android:id="@+id/settings"
+-                android:layout_width="match_parent"
+-                android:layout_height="wrap_content"
+-                android:drawablePadding="35dp"
+-                android:textSize="16sp"
+-                android:paddingVertical="15dp"
+-                android:text="@string/settings"
+-                android:textStyle="bold"
+-                android:clickable="true"
+-                android:focusable="true"
+-                android:background="?android:attr/selectableItemBackground"
+-                android:paddingHorizontal="15dp"
+-                app:drawableStartCompat="@drawable/ic_settings" />
++                style="@style/NeonMoreRow"
++                android:contentDescription="@string/settings">
++                <ImageView
++                    style="@style/NeonMoreIcon"
++                    android:importantForAccessibility="no"
++                    android:src="@drawable/ic_settings" />
++                <TextView
++                    style="@style/NeonMoreLabel"
++                    android:text="@string/settings" />
++                <ImageView
++                    style="@style/NeonMoreChevron"
++                    android:importantForAccessibility="no" />
++            </LinearLayout>
+ 
+         </LinearLayout>
+ 
+-    </ScrollView>
+-
++    </androidx.core.widget.NestedScrollView>
+ 
+-</RelativeLayout>
++</FrameLayout>
+diff --git a/app/src/main/res/layout/history_card.xml b/app/src/main/res/layout/history_card.xml
+index e839071..545cf4c 100644
+--- a/app/src/main/res/layout/history_card.xml
++++ b/app/src/main/res/layout/history_card.xml
+@@ -23,7 +23,8 @@
+             android:checkable="true"
+             android:layout_marginHorizontal="20dp"
+             android:layout_marginVertical="10dp"
+-            app:strokeWidth="0dp"
++            app:strokeWidth="?attr/neonCardStrokeWidth"
++            app:strokeColor="?attr/neonCardStrokeColor"
+             app:cardPreventCornerOverlap="true">
+ 
+             <androidx.appcompat.widget.AppCompatImageView
+diff --git a/app/src/main/res/layout/history_card_multiple.xml b/app/src/main/res/layout/history_card_multiple.xml
+index 84b5a54..245996a 100644
+--- a/app/src/main/res/layout/history_card_multiple.xml
++++ b/app/src/main/res/layout/history_card_multiple.xml
+@@ -32,7 +32,8 @@
+                 app:layout_constraintEnd_toEndOf="parent"
+                 app:layout_constraintStart_toStartOf="parent"
+                 app:layout_constraintTop_toTopOf="parent"
+-                app:strokeWidth="0dp" />
++                app:strokeWidth="?attr/neonCardStrokeWidth"
++            app:strokeColor="?attr/neonCardStrokeColor" />
+ 
+             <com.google.android.material.card.MaterialCardView
+                 android:id="@+id/download_card_view"
+@@ -45,7 +46,8 @@
+                 android:checkable="true"
+                 android:layout_marginHorizontal="20dp"
+                 android:layout_marginVertical="15dp"
+-                app:strokeWidth="0dp"
++                app:strokeWidth="?attr/neonCardStrokeWidth"
++            app:strokeColor="?attr/neonCardStrokeColor"
+                 app:cardPreventCornerOverlap="true">
+ 
+                 <androidx.appcompat.widget.AppCompatImageView
+diff --git a/app/src/main/res/layout/neon_home_empty_state.xml b/app/src/main/res/layout/neon_home_empty_state.xml
+new file mode 100644
+index 0000000..6e9229b
+--- /dev/null
++++ b/app/src/main/res/layout/neon_home_empty_state.xml
+@@ -0,0 +1,41 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- vx redesign: welcome / empty state shown on Home while there are no results. -->
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@+id/home_empty_state"
++    android:layout_width="match_parent"
++    android:layout_height="wrap_content"
++    android:gravity="center_horizontal"
++    android:orientation="vertical"
++    android:paddingHorizontal="32dp"
++    android:paddingTop="40dp"
++    android:paddingBottom="24dp"
++    android:visibility="gone">
++
++    <ImageView
++        android:layout_width="240dp"
++        android:layout_height="220dp"
++        android:adjustViewBounds="true"
++        android:importantForAccessibility="no"
++        android:scaleType="fitCenter"
++        android:src="@drawable/ic_neon_hero_home" />
++
++    <TextView
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:layout_marginTop="28dp"
++        android:gravity="center"
++        android:text="@string/neon_home_empty_title"
++        android:textColor="?attr/colorOnSurface"
++        android:textSize="24sp"
++        android:textStyle="bold" />
++
++    <TextView
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:layout_marginTop="8dp"
++        android:gravity="center"
++        android:lineSpacingExtra="4dp"
++        android:text="@string/neon_home_empty_subtitle"
++        android:textColor="?attr/colorOnSurfaceVariant"
++        android:textSize="15sp" />
++</LinearLayout>
+diff --git a/app/src/main/res/layout/neon_logo_badge.xml b/app/src/main/res/layout/neon_logo_badge.xml
+new file mode 100644
+index 0000000..a04909e
+--- /dev/null
++++ b/app/src/main/res/layout/neon_logo_badge.xml
+@@ -0,0 +1,32 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Reusable YTDLnis wordmark pill. Always LTR because the brand name is Latin. -->
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:layout_width="wrap_content"
++    android:layout_height="wrap_content"
++    android:background="@drawable/bg_neon_logo_pill"
++    android:layoutDirection="ltr"
++    android:importantForAccessibility="noHideDescendants"
++    android:orientation="horizontal"
++    android:paddingHorizontal="18dp"
++    android:paddingVertical="7dp">
++
++    <TextView
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:shadowColor="#AAFF2D6F"
++        android:shadowRadius="12"
++        android:text="@string/neon_logo_ytdl"
++        android:textColor="@color/neon_red"
++        android:textSize="22sp"
++        android:textStyle="bold|italic" />
++
++    <TextView
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        android:shadowColor="#88A64DFF"
++        android:shadowRadius="12"
++        android:text="@string/neon_logo_nis"
++        android:textColor="@color/neon_lilac"
++        android:textSize="22sp"
++        android:textStyle="bold|italic" />
++</LinearLayout>
+diff --git a/app/src/main/res/layout/queued_download_card.xml b/app/src/main/res/layout/queued_download_card.xml
+index 93b0ce3..69478c5 100644
+--- a/app/src/main/res/layout/queued_download_card.xml
++++ b/app/src/main/res/layout/queued_download_card.xml
+@@ -14,7 +14,7 @@
+     app:layout_constraintStart_toStartOf="parent"
+     app:layout_constraintTop_toTopOf="parent"
+     app:shapeAppearance="@style/ShapeAppearanceOverlay.Avatar"
+-    app:strokeWidth="0dp"
++    app:strokeWidth="?attr/neonCardStrokeWidth"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:tools="http://schemas.android.com/tools">
+diff --git a/app/src/main/res/values-ar/strings_neon.xml b/app/src/main/res/values-ar/strings_neon.xml
+new file mode 100644
+index 0000000..78f764d
+--- /dev/null
++++ b/app/src/main/res/values-ar/strings_neon.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="neon">نيون</string>
++    <string name="neon_home_empty_title">ابدأ بتنزيل المحتوى</string>
++    <string name="neon_home_empty_subtitle">ابحث عن الفيديوهات أو ألصق رابطًا للتنزيل</string>
++</resources>
+diff --git a/app/src/main/res/values-night/themes.xml b/app/src/main/res/values-night/themes.xml
+index 7ff1757..9206db7 100644
+--- a/app/src/main/res/values-night/themes.xml
++++ b/app/src/main/res/values-night/themes.xml
+@@ -16,6 +16,10 @@
+         <item name="snackbarStyle">@style/snackBarStyle</item>
+         <item name="preferenceTheme">@style/PreferenceTheme</item>
+         <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
++        <item name="neonThemeEnabled">false</item>
++        <item name="neonNavMargin">0dp</item>
++        <item name="neonCardStrokeWidth">0dp</item>
++        <item name="neonCardStrokeColor">?attr/colorPrimary</item>
+     </style>
+ 
+     <style name="Theme.Red" parent="BaseTheme">
+diff --git a/app/src/main/res/values/arrays.xml b/app/src/main/res/values/arrays.xml
+index 32a60f2..9d16767 100644
+--- a/app/src/main/res/values/arrays.xml
++++ b/app/src/main/res/values/arrays.xml
+@@ -217,6 +217,7 @@
+     </array>
+ 
+     <array name="accents">
++        <item>@string/neon</item>
+         <item>@string/material_you</item>
+         <item>@string/blue</item>
+         <item>@string/red</item>
+@@ -228,6 +229,7 @@
+     </array>
+ 
+     <array name="accents_values">
++        <item>neon</item>
+         <item>Default</item>
+         <item>blue</item>
+         <item>red</item>
+diff --git a/app/src/main/res/values/attrs.xml b/app/src/main/res/values/attrs.xml
+index 079edb0..f0b1944 100644
+--- a/app/src/main/res/values/attrs.xml
++++ b/app/src/main/res/values/attrs.xml
+@@ -3,4 +3,11 @@
+     <bool name="isTablet">false</bool>
+     <bool name="is_right_to_left">false</bool>
+     <bool name="uses_side_nav">false</bool>
+-</resources>
+\ No newline at end of file
++
++    <!-- vx redesign: true only inside Theme.Neon -->
++    <attr name="neonThemeEnabled" format="boolean" />
++    <!-- floating navigation bar margin (0dp outside the neon theme) -->
++    <attr name="neonNavMargin" format="dimension" />
++    <attr name="neonCardStrokeWidth" format="dimension" />
++    <attr name="neonCardStrokeColor" format="color" />
++</resources>
