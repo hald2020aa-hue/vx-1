@@ -68,6 +68,7 @@ jobs:
         if: always()
         shell: bash
         run: |
+          set +e
           R="${GITHUB_REPOSITORY}"
           S=$(cat build.status 2>/dev/null || echo "no-build")
           {
@@ -84,17 +85,22 @@ jobs:
             -f content="$(base64 -w0 status.txt)" -f branch=build-logs ${SHA:+-f sha="$SHA"} >/dev/null
 
       - name: Upload APKs
-        if: success()
+        if: always() && hashFiles('app/build/outputs/apk/**/*.apk') != ''
         uses: actions/upload-artifact@v4
         with:
           name: ytdlnis-neon-apks
           path: app/build/outputs/apk/**/*.apk
 
       - name: Create release
-        if: success()
+        if: always() && hashFiles('app/build/outputs/apk/**/*.apk') != ''
         shell: bash
         run: |
           TAG="neon-${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" --target "$(git rev-parse HEAD)" --title "YTDLnis Neon ($TAG)" \
             --notes "Neon Dark UI build (debug-signed)." \
             $(find app/build/outputs/apk -name '*.apk')
+
+      - name: Fail the job if Gradle failed
+        if: always()
+        shell: bash
+        run: '[ "$(cat build.status 2>/dev/null)" = "0" ]'
