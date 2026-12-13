@@ -1,0 +1,430 @@
+diff --git a/app/src/main/java/com/deniscerri/ytdl/util/GroupedListUtil.kt b/app/src/main/java/com/deniscerri/ytdl/util/GroupedListUtil.kt
+index eb37275..cc2d194 100644
+--- a/app/src/main/java/com/deniscerri/ytdl/util/GroupedListUtil.kt
++++ b/app/src/main/java/com/deniscerri/ytdl/util/GroupedListUtil.kt
+@@ -8,6 +8,7 @@ import android.graphics.drawable.Drawable
+ import android.graphics.drawable.RippleDrawable
+ import android.view.View
+ import android.view.ViewGroup
++import androidx.core.content.ContextCompat
+ import androidx.preference.PreferenceCategory
+ import androidx.preference.PreferenceGroupAdapter
+ import androidx.recyclerview.widget.RecyclerView
+@@ -23,8 +24,13 @@ object GroupedListUtil {
+     private const val SIDE_MARGIN_DP = 16
+     private const val GAP_DP = 2
+ 
++    private const val NEON_OUTER_CORNER_DP = 24f
++    private const val NEON_INNER_CORNER_DP = 6f
++    private const val NEON_PILL_GAP_DP = 10
++
+     fun background(context: Context, first: Boolean, last: Boolean): Drawable {
+         val d = context.resources.displayMetrics.density
++        if (ThemeUtil.isNeon(context)) return neonBackground(context, first, last)
+         val top = (if (first) OUTER_CORNER_DP else INNER_CORNER_DP) * d
+         val bottom = (if (last) OUTER_CORNER_DP else INNER_CORNER_DP) * d
+         val shape = ShapeAppearanceModel.builder()
+@@ -38,9 +44,40 @@ object GroupedListUtil {
+         return RippleDrawable(ColorStateList.valueOf(ripple), fill, MaterialShapeDrawable(shape))
+     }
+ 
++    /** vx redesign: translucent violet glass with a thin neon edge. */
++    private fun neonBackground(context: Context, first: Boolean, last: Boolean): Drawable {
++        val d = context.resources.displayMetrics.density
++        val top = (if (first) NEON_OUTER_CORNER_DP else NEON_INNER_CORNER_DP) * d
++        val bottom = (if (last) NEON_OUTER_CORNER_DP else NEON_INNER_CORNER_DP) * d
++        val shape = ShapeAppearanceModel.builder()
++            .setTopLeftCornerSize(top).setTopRightCornerSize(top)
++            .setBottomLeftCornerSize(bottom).setBottomRightCornerSize(bottom)
++            .build()
++        val fill = MaterialShapeDrawable(shape).apply {
++            fillColor = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.neon_glass))
++            setStroke(d, ContextCompat.getColor(context, R.color.neon_glass_stroke))
++        }
++        val ripple = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.neon_glass_stroke_hot))
++        return RippleDrawable(ripple, fill, MaterialShapeDrawable(shape))
++    }
++
+     /** Styles the currently visible [views] (siblings in a vertical LinearLayout) as one group. */
+     fun applyToViews(views: List<View>) {
+         val visible = views.filter { it.visibility == View.VISIBLE }
++        if (visible.isNotEmpty() && ThemeUtil.isNeon(visible.first().context)) {
++            // Neon: every row is its own glowing glass pill, like the reference "More" screen.
++            visible.forEachIndexed { i, v ->
++                val d = v.resources.displayMetrics.density
++                v.background = neonBackground(v.context, first = true, last = true)
++                (v.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
++                    it.marginStart = (SIDE_MARGIN_DP * d).toInt()
++                    it.marginEnd = (SIDE_MARGIN_DP * d).toInt()
++                    it.topMargin = if (i == 0) 0 else (NEON_PILL_GAP_DP * d).toInt()
++                    v.layoutParams = it
++                }
++            }
++            return
++        }
+         visible.forEachIndexed { i, v ->
+             val d = v.resources.displayMetrics.density
+             v.background = background(v.context, i == 0, i == visible.lastIndex)
+diff --git a/app/src/main/java/com/deniscerri/ytdl/util/ThemeUtil.kt b/app/src/main/java/com/deniscerri/ytdl/util/ThemeUtil.kt
+index 9461e92..7048ab7 100644
+--- a/app/src/main/java/com/deniscerri/ytdl/util/ThemeUtil.kt
++++ b/app/src/main/java/com/deniscerri/ytdl/util/ThemeUtil.kt
+@@ -21,6 +21,22 @@ import com.google.android.material.color.DynamicColors
+ 
+ object ThemeUtil {
+ 
++    /** vx redesign: Neon Dark is the default identity for fresh installs. */
++    const val DEFAULT_ACCENT = "neon"
++
++    /** Resting stroke of media cards (0 outside Neon, 1dp glow edge inside it). */
++    fun cardStrokePx(context: Context): Int {
++        val value = TypedValue()
++        return if (context.theme.resolveAttribute(R.attr.neonCardStrokeWidth, value, true))
++            TypedValue.complexToDimensionPixelSize(value.data, context.resources.displayMetrics) else 0
++    }
++
++    /** True while the Neon Dark theme is applied to [context]. */
++    fun isNeon(context: Context): Boolean {
++        val value = TypedValue()
++        return context.theme.resolveAttribute(R.attr.neonThemeEnabled, value, true) && value.data != 0
++    }
++
+     private val activities = mutableListOf<Activity>()
+ 
+     fun init(app: Application) {
+@@ -97,11 +113,12 @@ object ThemeUtil {
+         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(activity)
+ 
+         //update accent
+-        when (sharedPreferences.getString("theme_accent","blue")) {
++        when (sharedPreferences.getString("theme_accent", DEFAULT_ACCENT)) {
+             "Default" -> {
+                 DynamicColors.applyToActivityIfAvailable(activity)
+                 activity.setTheme(R.style.BaseTheme)
+             }
++            "neon" -> activity.setTheme(R.style.Theme_Neon)
+             "blue" -> activity.setTheme(R.style.Theme_Blue)
+             "red" -> activity.setTheme(R.style.Theme_Red)
+             "green" -> activity.setTheme(R.style.Theme_Green)
+@@ -114,7 +131,7 @@ object ThemeUtil {
+         //high contrast theme
+         if (sharedPreferences.getBoolean("high_contrast",false)) {
+             // Pure.<Accent> also re-tints the surface containers on pure black/white; generic Pure is for dynamic colors
+-            val pureStyle = when (sharedPreferences.getString("theme_accent","blue")) {
++            val pureStyle = when (sharedPreferences.getString("theme_accent", DEFAULT_ACCENT)) {
+                 "blue" -> R.style.Pure_Blue
+                 "red" -> R.style.Pure_Red
+                 "green" -> R.style.Pure_Green
+@@ -128,7 +145,8 @@ object ThemeUtil {
+         }
+ 
+         val theme = sharedPreferences.getString("ytdlnis_theme", "System")!!
+-        when (theme) {
++        val neonAccent = sharedPreferences.getString("theme_accent", DEFAULT_ACCENT) == "neon"
++        when (if (neonAccent) "Dark" else theme) {
+             "Light" -> {
+                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+             }
+@@ -148,8 +166,10 @@ object ThemeUtil {
+ 
+     fun getThemeColor(context: Context, colorCode: Int): Int {
+         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
+-        val accent = sharedPreferences.getString("theme_accent", "blue")
+-        return if (accent == "blue"){
++        val accent = sharedPreferences.getString("theme_accent", DEFAULT_ACCENT)
++        return if (accent == "neon") {
++            "ff2d6f".toInt(16)
++        } else if (accent == "blue"){
+             "d43c3b".toInt(16)
+         }else{
+             val value = TypedValue()
+diff --git a/app/src/main/res/color/neon_nav_item.xml b/app/src/main/res/color/neon_nav_item.xml
+new file mode 100644
+index 0000000..a23569c
+--- /dev/null
++++ b/app/src/main/res/color/neon_nav_item.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:color="@color/neon_text" android:state_checked="true" />
++    <item android:color="@color/neon_text" android:state_selected="true" />
++    <item android:color="@color/neon_text_muted" />
++</selector>
+diff --git a/app/src/main/res/color/neon_tab_text.xml b/app/src/main/res/color/neon_tab_text.xml
+new file mode 100644
+index 0000000..7cef50a
+--- /dev/null
++++ b/app/src/main/res/color/neon_tab_text.xml
+@@ -0,0 +1,5 @@
++<?xml version="1.0" encoding="utf-8"?>
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:color="@color/neon_text" android:state_selected="true" />
++    <item android:color="@color/neon_text_muted" />
++</selector>
+diff --git a/app/src/main/res/drawable/bg_compact_chip.xml b/app/src/main/res/drawable/bg_compact_chip.xml
+new file mode 100644
+index 0000000..973d17e
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_compact_chip.xml
+@@ -0,0 +1,16 @@
++<?xml version="1.0" encoding="utf-8"?>
++<selector xmlns:android="http://schemas.android.com/apk/res/android">
++    <item android:state_selected="true">
++        <shape android:shape="rectangle">
++            <gradient android:angle="0" android:startColor="#FFFF004C" android:endColor="#FF8B00FF"/>
++            <corners android:radius="100dp"/>
++        </shape>
++    </item>
++    <item>
++        <shape android:shape="rectangle">
++            <solid android:color="#338B00FF"/>
++            <stroke android:width="1dp" android:color="#668B00FF"/>
++            <corners android:radius="100dp"/>
++        </shape>
++    </item>
++</selector>
+diff --git a/app/src/main/res/drawable/bg_compact_download.xml b/app/src/main/res/drawable/bg_compact_download.xml
+new file mode 100644
+index 0000000..8370a23
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_compact_download.xml
+@@ -0,0 +1,15 @@
++<?xml version="1.0" encoding="utf-8"?>
++<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
++    <item>
++        <shape android:shape="rectangle">
++            <stroke android:width="4dp" android:color="#33FF004C"/>
++            <corners android:radius="100dp"/>
++        </shape>
++    </item>
++    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
++        <shape android:shape="rectangle">
++            <gradient android:angle="0" android:startColor="#FFFF004C" android:endColor="#FF8B00FF"/>
++            <corners android:radius="100dp"/>
++        </shape>
++    </item>
++</layer-list>
+diff --git a/app/src/main/res/drawable/bg_compact_field.xml b/app/src/main/res/drawable/bg_compact_field.xml
+new file mode 100644
+index 0000000..7da6692
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_compact_field.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <solid android:color="#248B00FF"/>
++    <stroke android:width="1dp" android:color="#808B00FF"/>
++    <corners android:radius="14dp"/>
++</shape>
+diff --git a/app/src/main/res/drawable/bg_compact_handle.xml b/app/src/main/res/drawable/bg_compact_handle.xml
+new file mode 100644
+index 0000000..e325d71
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_compact_handle.xml
+@@ -0,0 +1,5 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <gradient android:angle="0" android:startColor="#FFFF004C" android:endColor="#FF8B00FF"/>
++    <corners android:radius="100dp"/>
++</shape>
+diff --git a/app/src/main/res/drawable/bg_compact_sheet.xml b/app/src/main/res/drawable/bg_compact_sheet.xml
+new file mode 100644
+index 0000000..41bf5cb
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_compact_sheet.xml
+@@ -0,0 +1,16 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Compact quick-download sheet: black body with a red -> violet gradient edge. -->
++<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
++    <item>
++        <shape android:shape="rectangle">
++            <gradient android:angle="315" android:startColor="#FFFF004C" android:endColor="#FF8B00FF"/>
++            <corners android:topLeftRadius="28dp" android:topRightRadius="28dp"/>
++        </shape>
++    </item>
++    <item android:left="1.5dp" android:top="1.5dp" android:right="1.5dp">
++        <shape android:shape="rectangle">
++            <gradient android:angle="270" android:startColor="#FF160A26" android:endColor="#FF07040E"/>
++            <corners android:topLeftRadius="27dp" android:topRightRadius="27dp"/>
++        </shape>
++    </item>
++</layer-list>
+diff --git a/app/src/main/res/drawable/bg_neon_icon_tile.xml b/app/src/main/res/drawable/bg_neon_icon_tile.xml
+new file mode 100644
+index 0000000..fcd8404
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_neon_icon_tile.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <corners android:radius="14dp"/>
++    <gradient android:angle="315" android:startColor="#994A1550" android:endColor="#99301560"/>
++    <stroke android:width="1dp" android:color="@color/neon_glass_stroke_hot"/>
++</shape>
+diff --git a/app/src/main/res/drawable/bg_neon_logo_pill.xml b/app/src/main/res/drawable/bg_neon_logo_pill.xml
+new file mode 100644
+index 0000000..2e137c3
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_neon_logo_pill.xml
+@@ -0,0 +1,16 @@
++<?xml version="1.0" encoding="utf-8"?>
++<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
++    <item>
++        <shape android:shape="rectangle">
++            <corners android:radius="100dp"/>
++            <stroke android:width="3dp" android:color="#33FF004C"/>
++        </shape>
++    </item>
++    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
++        <shape android:shape="rectangle">
++            <corners android:radius="100dp"/>
++            <solid android:color="#B3140A24"/>
++            <stroke android:width="1.5dp" android:color="@color/neon_glass_stroke_hot"/>
++        </shape>
++    </item>
++</layer-list>
+diff --git a/app/src/main/res/drawable/bg_neon_nav.xml b/app/src/main/res/drawable/bg_neon_nav.xml
+new file mode 100644
+index 0000000..dca232c
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_neon_nav.xml
+@@ -0,0 +1,17 @@
++<?xml version="1.0" encoding="utf-8"?>
++<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
++    <!-- soft outer glow -->
++    <item>
++        <shape android:shape="rectangle">
++            <corners android:radius="34dp"/>
++            <stroke android:width="3dp" android:color="#26C34BFF"/>
++        </shape>
++    </item>
++    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
++        <shape android:shape="rectangle">
++            <corners android:radius="33dp"/>
++            <gradient android:angle="0" android:startColor="#F2180D2C" android:endColor="#F2211238"/>
++            <stroke android:width="1dp" android:color="@color/neon_glass_stroke"/>
++        </shape>
++    </item>
++</layer-list>
+diff --git a/app/src/main/res/drawable/bg_neon_rail.xml b/app/src/main/res/drawable/bg_neon_rail.xml
+new file mode 100644
+index 0000000..eb8f2b6
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_neon_rail.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <corners android:radius="30dp"/>
++    <gradient android:angle="270" android:startColor="#F2180D2C" android:endColor="#F2211238"/>
++    <stroke android:width="1dp" android:color="@color/neon_glass_stroke"/>
++</shape>
+diff --git a/app/src/main/res/drawable/bg_neon_window.xml b/app/src/main/res/drawable/bg_neon_window.xml
+new file mode 100644
+index 0000000..056bef3
+--- /dev/null
++++ b/app/src/main/res/drawable/bg_neon_window.xml
+@@ -0,0 +1,11 @@
++<?xml version="1.0" encoding="utf-8"?>
++<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
++    <item>
++        <shape android:shape="rectangle">
++            <gradient android:angle="270" android:startColor="#FF110824"
++                android:centerColor="@color/neon_base" android:endColor="#FF0E0620"/>
++        </shape>
++    </item>
++    <item android:gravity="top|fill_horizontal" android:drawable="@drawable/neon_waves_top"/>
++    <item android:gravity="bottom|fill_horizontal" android:drawable="@drawable/neon_waves_bottom"/>
++</layer-list>
+diff --git a/app/src/main/res/drawable/ic_launcher_background.xml b/app/src/main/res/drawable/ic_launcher_background.xml
+index 4709ec6..d6a522d 100644
+--- a/app/src/main/res/drawable/ic_launcher_background.xml
++++ b/app/src/main/res/drawable/ic_launcher_background.xml
+@@ -1,10 +1,18 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <vector xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:aapt="http://schemas.android.com/aapt"
+     android:width="108dp"
+     android:height="108dp"
+-    android:viewportHeight="108"
+-    android:viewportWidth="108">
+-    <path
+-        android:fillColor="@color/icon_bg"
+-        android:pathData="M 0 0 H 192 V 192 H 0 V 0 Z" />
++    android:viewportWidth="108"
++    android:viewportHeight="108">
++    <path android:pathData="M0,0h108v108h-108z">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108">
++                <item android:offset="0" android:color="#FF1A0B33"/>
++                <item android:offset="1" android:color="#FF09051A"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M0,92 C30,78 60,100 108,70 L108,108 L0,108Z" android:fillColor="#338B00FF"/>
++    <path android:pathData="M0,92 C30,78 60,100 108,70" android:strokeColor="#CCFF004C" android:strokeWidth="1.5" android:fillColor="#00000000"/>
+ </vector>
+diff --git a/app/src/main/res/drawable/ic_launcher_foreground.xml b/app/src/main/res/drawable/ic_launcher_foreground.xml
+index ef4af93..50a3484 100644
+--- a/app/src/main/res/drawable/ic_launcher_foreground.xml
++++ b/app/src/main/res/drawable/ic_launcher_foreground.xml
+@@ -1,15 +1,34 @@
+-<vector
+-    xmlns:android="http://schemas.android.com/apk/res/android"
+-    android:name="vector"
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Adaptive foreground: SAROKH S rocket, kept inside the 66dp safe zone. -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:aapt="http://schemas.android.com/aapt"
+     android:width="108dp"
+-    android:gravity="fill_horizontal|fill_vertical"
+     android:height="108dp"
+     android:viewportWidth="108"
+     android:viewportHeight="108">
+-    <path
+-        android:name="path"
+-        android:pathData="M 73.977 46.512 C 75.734 48.222 76.781 50.662 76.872 53.315 C 76.945 55.412 77 57.629 77 59.482 C 77 61.335 76.945 63.552 76.872 65.649 C 76.718 70.133 73.835 74.006 69.404 74.78 C 65.706 75.426 60.571 76 54 76 C 47.429 76 42.294 75.426 38.596 74.78 C 34.165 74.006 31.282 70.133 31.128 65.649 C 31.055 63.552 31 61.335 31 59.482 C 31 57.629 31.055 55.412 31.128 53.315 C 31.282 48.831 34.165 44.957 38.596 44.183 C 41.576 43.663 45.489 43.189 50.335 43.025 C 51.232 37.348 56.145 33 62.083 33 C 68.658 33 73.977 38.331 73.977 44.895 L 73.977 46.512 Z M 52.345 42.976 C 52.886 42.968 53.438 42.963 54 42.963 L 54.086 42.963 C 53.495 42.964 52.915 42.969 52.347 42.978 C 52.224 43.601 52.16 44.244 52.16 44.902 L 52.16 51.756 L 48.489 51.76 C 46.26 51.763 44.867 54.174 45.98 56.106 L 51.541 65.764 C 52.656 67.699 55.448 67.701 56.565 65.767 L 62.15 56.095 C 63.267 54.161 61.869 51.744 59.636 51.747 L 55.803 51.752 L 55.803 44.902 L 55.803 44.895 L 55.782 44.895 C 55.782 41.413 58.603 38.59 62.083 38.59 C 65.26 38.59 67.888 40.943 68.322 44.003 C 68.695 44.062 69.056 44.122 69.404 44.183 C 70.345 44.347 71.216 44.651 72.006 45.071 L 72.006 44.895 C 72.006 39.412 67.563 34.967 62.083 34.967 C 57.259 34.967 53.239 38.411 52.345 42.976 Z M 66.248 43.705 C 65.731 41.885 64.058 40.557 62.083 40.557 C 60.356 40.557 58.86 41.571 58.166 43.043 C 61.248 43.162 63.941 43.407 66.248 43.705 Z"
+-        android:fillColor="@color/icon_fg"
+-        android:strokeWidth="1"
+-        android:fillType="evenOdd"/>
+-</vector>
+\ No newline at end of file
++    <group android:translateX="22" android:translateY="22" android:scaleX="1.0" android:scaleY="1.0">
++        <group android:pivotX="32" android:pivotY="32" android:rotation="45" android:scaleX="1.3" android:scaleY="1.3">
++            <path android:pathData="M26,44 L32,60 L38,44 Z">
++                <aapt:attr name="android:fillColor">
++                    <gradient android:type="linear" android:startX="32" android:startY="44" android:endX="32" android:endY="60">
++                        <item android:offset="0" android:color="#FFFF8A3D"/>
++                        <item android:offset="1" android:color="#00FF004C"/>
++                    </gradient>
++                </aapt:attr>
++            </path>
++            <path android:pathData="M21,34 L9,48 L21,45 Z" android:fillColor="#FFC34BFF"/>
++            <path android:pathData="M43,34 L55,48 L43,45 Z" android:fillColor="#FFC34BFF"/>
++            <path android:pathData="M32,4 C43,14 47,28 44,44 L20,44 C17,28 21,14 32,4 Z">
++                <aapt:attr name="android:fillColor">
++                    <gradient android:type="linear" android:startX="20" android:startY="8" android:endX="46" android:endY="44">
++                        <item android:offset="0" android:color="#FFFF168F"/>
++                        <item android:offset="0.55" android:color="#FFFF004C"/>
++                        <item android:offset="1" android:color="#FF8B00FF"/>
++                    </gradient>
++                </aapt:attr>
++            </path>
++            <path android:pathData="M32,20a6,6 0,1 1,-0.1 0z" android:fillColor="#FF09051A"/>
++            <path android:pathData="M32,22a4,4 0,1 1,-0.1 0z" android:fillColor="#FFEBD9FF"/>
++        </group>
++    </group>
++</vector>
+diff --git a/app/src/main/res/drawable/ic_neon_chevron.xml b/app/src/main/res/drawable/ic_neon_chevron.xml
+new file mode 100644
+index 0000000..17798fe
+--- /dev/null
++++ b/app/src/main/res/drawable/ic_neon_chevron.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    android:width="22dp" android:height="22dp"
++    android:viewportWidth="24" android:viewportHeight="24"
++    android:autoMirrored="true">
++    <path android:fillColor="@color/neon_text_muted"
++        android:pathData="M8.59,16.59L13.17,12 8.59,7.41 10,6l6,6 -6,6z"/>
++</vector>
