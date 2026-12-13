@@ -1,0 +1,366 @@
+diff --git a/app/src/main/res/drawable/ic_neon_hero_home.xml b/app/src/main/res/drawable/ic_neon_hero_home.xml
+new file mode 100644
+index 0000000..e16107f
+--- /dev/null
++++ b/app/src/main/res/drawable/ic_neon_hero_home.xml
+@@ -0,0 +1,69 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Home empty state: download folder with video / image / music cards floating above it. -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:aapt="http://schemas.android.com/aapt"
++    android:width="260dp"
++    android:height="230dp"
++    android:viewportWidth="260"
++    android:viewportHeight="230">
++    <!-- floor glow -->
++    <path android:pathData="M30,196 C80,182 180,182 230,196 C180,214 80,214 30,196Z">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="radial" android:centerX="130" android:centerY="198" android:gradientRadius="105">
++                <item android:offset="0" android:color="#99C34BFF"/>
++                <item android:offset="1" android:color="#008B00FF"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M60,198 C100,206 160,206 200,198" android:strokeWidth="2" android:strokeColor="#FFFF168F" android:fillColor="#00000000" android:strokeLineCap="round"/>
++    <!-- video card -->
++    <path android:pathData="M44,86 L104,66 Q112,63 115,71 L130,116 Q133,124 125,127 L65,147 Q57,150 54,142 L39,97 Q36,89 44,86Z"
++        android:strokeColor="#66FFFFFF" android:strokeWidth="1">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="linear" android:startX="40" android:startY="70" android:endX="130" android:endY="148">
++                <item android:offset="0" android:color="#FFB02BD6"/>
++                <item android:offset="1" android:color="#FF6A1BC0"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M80,98 L104,114 L74,124Z" android:fillColor="#F2FFFFFF"/>
++    <!-- image card -->
++    <path android:pathData="M104,52 L158,40 Q166,38 168,46 L180,92 Q182,100 174,102 L120,114 Q112,116 110,108 L98,62 Q96,54 104,52Z"
++        android:strokeColor="#66FFFFFF" android:strokeWidth="1">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="linear" android:startX="100" android:startY="40" android:endX="180" android:endY="110">
++                <item android:offset="0" android:color="#FFD43AC8"/>
++                <item android:offset="1" android:color="#FF7C16C4"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M112,100 L134,70 L148,88 L158,76 L172,98Z" android:fillColor="#99FFC1F0"/>
++    <!-- music card -->
++    <path android:pathData="M158,74 L204,84 Q212,86 210,94 L200,138 Q198,146 190,144 L144,134 Q136,132 138,124 L148,80 Q150,72 158,74Z"
++        android:strokeColor="#66FFFFFF" android:strokeWidth="1">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="linear" android:startX="140" android:startY="76" android:endX="210" android:endY="144">
++                <item android:offset="0" android:color="#FF9B33E6"/>
++                <item android:offset="1" android:color="#FF5B14B0"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M184,92 L184,118 M184,92 L168,96 L168,122 M168,122a6,5 0,1 1,-0.1 0z M184,118a6,5 0,1 1,-0.1 0z"
++        android:strokeColor="#FFFFE8FF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#FFFFE8FF"/>
++    <!-- folder back + front -->
++    <path android:pathData="M72,128 L104,128 L112,138 L188,138 Q196,138 196,146 L196,176 L72,176Z" android:fillColor="#FFB5176E"/>
++    <path android:pathData="M66,142 L194,142 Q204,142 202,152 L194,190 Q192,198 184,198 L76,198 Q68,198 66,190 L60,152 Q58,142 66,142Z"
++        android:strokeColor="#FFFF6FB4" android:strokeWidth="1.5">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="linear" android:startX="60" android:startY="142" android:endX="204" android:endY="198">
++                <item android:offset="0" android:color="#FFFF168F"/>
++                <item android:offset="1" android:color="#FF8B00FF"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M130,152 L130,180 M118,170 L130,182 L142,170" android:strokeColor="#FFFFFFFF" android:strokeWidth="6"
++        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
++    <!-- sparkles -->
++    <path android:pathData="M214,60a3,3 0,1 1,-0.1 0z" android:fillColor="#FFFF168F"/>
++    <path android:pathData="M54,60a2,2 0,1 1,-0.1 0z" android:fillColor="#FFC34BFF"/>
++</vector>
+diff --git a/app/src/main/res/drawable/ic_neon_hero_more.xml b/app/src/main/res/drawable/ic_neon_hero_more.xml
+new file mode 100644
+index 0000000..1de3e95
+--- /dev/null
++++ b/app/src/main/res/drawable/ic_neon_hero_more.xml
+@@ -0,0 +1,28 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:aapt="http://schemas.android.com/aapt"
++    android:width="150dp" android:height="130dp"
++    android:viewportWidth="150" android:viewportHeight="130">
++    <path android:pathData="M75,4a60,60 0,1 1,-0.1 0z" android:strokeWidth="1.2" android:fillColor="#00000000">
++        <aapt:attr name="android:strokeColor">
++            <gradient android:type="linear" android:startX="15" android:startY="4" android:endX="135" android:endY="124">
++                <item android:offset="0" android:color="#FFFF004C"/>
++                <item android:offset="1" android:color="#22A64DFF"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M30,118 C55,110 95,110 120,118 C95,124 55,124 30,118Z" android:fillColor="#88FF004C"/>
++    <path android:pathData="M56,50 L56,40 A19,19 0,0 1,94 40 L94,50" android:strokeColor="#FFE85A9A"
++        android:strokeWidth="7" android:fillColor="#00000000" android:strokeLineCap="round"/>
++    <path android:pathData="M48,48 L102,48 Q114,48 114,60 L114,98 Q114,110 102,110 L48,110 Q36,110 36,98 L36,60 Q36,48 48,48Z"
++        android:strokeColor="#FFFF6B9A" android:strokeWidth="1.5">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="linear" android:startX="36" android:startY="48" android:endX="114" android:endY="110">
++                <item android:offset="0" android:color="#FFFF3D7F"/>
++                <item android:offset="1" android:color="#FF9E0F44"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M75,62 L75,92 M63,81 L75,93 L87,81" android:strokeColor="#FFFFFFFF"
++        android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"/>
++</vector>
+diff --git a/app/src/main/res/drawable/ic_sarokh_rocket.xml b/app/src/main/res/drawable/ic_sarokh_rocket.xml
+new file mode 100644
+index 0000000..d7fdc68
+--- /dev/null
++++ b/app/src/main/res/drawable/ic_sarokh_rocket.xml
+@@ -0,0 +1,36 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- SAROKH S rocket mark: tilted rocket with red -> violet gradient. -->
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:aapt="http://schemas.android.com/aapt"
++    android:width="64dp"
++    android:height="64dp"
++    android:viewportWidth="64"
++    android:viewportHeight="64">
++    <group android:pivotX="32" android:pivotY="32" android:rotation="45">
++        <!-- flame -->
++        <path android:pathData="M26,44 L32,60 L38,44 Z">
++            <aapt:attr name="android:fillColor">
++                <gradient android:type="linear" android:startX="32" android:startY="44" android:endX="32" android:endY="60">
++                    <item android:offset="0" android:color="#FFFF8A3D"/>
++                    <item android:offset="1" android:color="#00FF004C"/>
++                </gradient>
++            </aapt:attr>
++        </path>
++        <!-- fins -->
++        <path android:pathData="M21,34 L9,48 L21,45 Z" android:fillColor="#FFC34BFF"/>
++        <path android:pathData="M43,34 L55,48 L43,45 Z" android:fillColor="#FFC34BFF"/>
++        <!-- body -->
++        <path android:pathData="M32,4 C43,14 47,28 44,44 L20,44 C17,28 21,14 32,4 Z">
++            <aapt:attr name="android:fillColor">
++                <gradient android:type="linear" android:startX="20" android:startY="8" android:endX="46" android:endY="44">
++                    <item android:offset="0" android:color="#FFFF168F"/>
++                    <item android:offset="0.55" android:color="#FFFF004C"/>
++                    <item android:offset="1" android:color="#FF8B00FF"/>
++                </gradient>
++            </aapt:attr>
++        </path>
++        <!-- window -->
++        <path android:pathData="M32,20a6,6 0,1 1,-0.1 0z" android:fillColor="#FF09051A"/>
++        <path android:pathData="M32,22a4,4 0,1 1,-0.1 0z" android:fillColor="#FFEBD9FF"/>
++    </group>
++</vector>
+diff --git a/app/src/main/res/drawable/neon_divider_glow.xml b/app/src/main/res/drawable/neon_divider_glow.xml
+new file mode 100644
+index 0000000..72bbffd
+--- /dev/null
++++ b/app/src/main/res/drawable/neon_divider_glow.xml
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <size android:height="2dp"/>
++    <gradient android:angle="0" android:startColor="#00C34BFF"
++        android:centerColor="#FFFF004C" android:endColor="#00C34BFF"/>
++</shape>
+diff --git a/app/src/main/res/drawable/neon_tab_indicator.xml b/app/src/main/res/drawable/neon_tab_indicator.xml
+new file mode 100644
+index 0000000..85a2cf8
+--- /dev/null
++++ b/app/src/main/res/drawable/neon_tab_indicator.xml
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="utf-8"?>
++<inset xmlns:android="http://schemas.android.com/apk/res/android"
++    android:insetLeft="4dp" android:insetRight="4dp" android:insetTop="6dp" android:insetBottom="6dp">
++    <shape android:shape="rectangle">
++        <corners android:radius="100dp"/>
++        <solid android:color="@android:color/white"/>
++    </shape>
++</inset>
+diff --git a/app/src/main/res/drawable/neon_waves_bottom.xml b/app/src/main/res/drawable/neon_waves_bottom.xml
+new file mode 100644
+index 0000000..d93f51e
+--- /dev/null
++++ b/app/src/main/res/drawable/neon_waves_bottom.xml
+@@ -0,0 +1,26 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:aapt="http://schemas.android.com/aapt"
++    android:width="400dp" android:height="160dp"
++    android:viewportWidth="400" android:viewportHeight="160">
++    <path android:pathData="M0,60 C90,40 170,110 260,100 C320,92 360,60 400,40 L400,160 L0,160 Z">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="linear" android:startX="0" android:startY="60"
++                android:endX="0" android:endY="160">
++                <item android:offset="0" android:color="#338B00FF"/>
++                <item android:offset="1" android:color="#00000000"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M0,60 C90,40 170,110 260,100 C320,92 360,60 400,40"
++        android:strokeWidth="2" android:fillColor="#00000000">
++        <aapt:attr name="android:strokeColor">
++            <gradient android:type="linear" android:startX="0" android:startY="0"
++                android:endX="400" android:endY="0">
++                <item android:offset="0" android:color="#00C34BFF"/>
++                <item android:offset="0.5" android:color="#CCC34BFF"/>
++                <item android:offset="1" android:color="#FFFF004C"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++</vector>
+diff --git a/app/src/main/res/drawable/neon_waves_top.xml b/app/src/main/res/drawable/neon_waves_top.xml
+new file mode 100644
+index 0000000..864e9bc
+--- /dev/null
++++ b/app/src/main/res/drawable/neon_waves_top.xml
+@@ -0,0 +1,29 @@
++<?xml version="1.0" encoding="utf-8"?>
++<vector xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:aapt="http://schemas.android.com/aapt"
++    android:width="400dp" android:height="220dp"
++    android:viewportWidth="400" android:viewportHeight="220">
++    <path android:pathData="M0,0 L400,0 L400,10 C300,40 220,30 150,90 C100,135 50,160 0,210 Z">
++        <aapt:attr name="android:fillColor">
++            <gradient android:type="linear" android:startX="0" android:startY="200"
++                android:endX="400" android:endY="0">
++                <item android:offset="0" android:color="#66FF004C"/>
++                <item android:offset="0.5" android:color="#338B00FF"/>
++                <item android:offset="1" android:color="#00000000"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M0,170 C60,120 110,95 160,60 C230,15 310,20 400,0"
++        android:strokeWidth="2.5" android:fillColor="#00000000">
++        <aapt:attr name="android:strokeColor">
++            <gradient android:type="linear" android:startX="0" android:startY="170"
++                android:endX="400" android:endY="0">
++                <item android:offset="0" android:color="#FFFF004C"/>
++                <item android:offset="0.6" android:color="#CCC34BFF"/>
++                <item android:offset="1" android:color="#00C34BFF"/>
++            </gradient>
++        </aapt:attr>
++    </path>
++    <path android:pathData="M0,130 C70,95 120,70 190,40 C260,12 330,8 400,-5"
++        android:strokeWidth="1.2" android:strokeColor="#66FF4FD8" android:fillColor="#00000000"/>
++</vector>
+diff --git a/app/src/main/res/layout-land/activity_main.xml b/app/src/main/res/layout-land/activity_main.xml
+index 01747c1..248444c 100644
+--- a/app/src/main/res/layout-land/activity_main.xml
++++ b/app/src/main/res/layout-land/activity_main.xml
+@@ -44,6 +44,8 @@
+ 
+         <com.google.android.material.navigationrail.NavigationRailView
+             android:id="@+id/bottomNavigationView"
++            android:layout_marginStart="?attr/neonNavMargin"
++            android:layout_marginVertical="?attr/neonNavMargin"
+             android:layout_width="wrap_content"
+             android:layout_height="match_parent"
+             app:layout_constraintBottom_toBottomOf="parent"
+diff --git a/app/src/main/res/layout-land/fragment_home.xml b/app/src/main/res/layout-land/fragment_home.xml
+index d68fcb5..27cc750 100644
+--- a/app/src/main/res/layout-land/fragment_home.xml
++++ b/app/src/main/res/layout-land/fragment_home.xml
+@@ -151,6 +151,9 @@
+         android:layout_width="match_parent"
+         android:layout_height="match_parent">
+ 
++        <include layout="@layout/neon_home_empty_state" />
++
++
+         <HorizontalScrollView
+             android:id="@+id/playlist_selection_chips_scrollview"
+             android:layout_width="wrap_content"
+diff --git a/app/src/main/res/layout-sw600dp-land/activity_main.xml b/app/src/main/res/layout-sw600dp-land/activity_main.xml
+index 4d4b884..eedd5f2 100644
+--- a/app/src/main/res/layout-sw600dp-land/activity_main.xml
++++ b/app/src/main/res/layout-sw600dp-land/activity_main.xml
+@@ -44,6 +44,8 @@
+ 
+         <com.google.android.material.navigationrail.NavigationRailView
+             android:id="@+id/bottomNavigationView"
++            android:layout_marginStart="?attr/neonNavMargin"
++            android:layout_marginVertical="?attr/neonNavMargin"
+             android:layout_width="wrap_content"
+             android:layout_height="match_parent"
+             app:layout_constraintBottom_toBottomOf="parent"
+diff --git a/app/src/main/res/layout-sw600dp-land/fragment_home.xml b/app/src/main/res/layout-sw600dp-land/fragment_home.xml
+index 958a797..0043987 100644
+--- a/app/src/main/res/layout-sw600dp-land/fragment_home.xml
++++ b/app/src/main/res/layout-sw600dp-land/fragment_home.xml
+@@ -151,6 +151,9 @@
+         android:layout_width="match_parent"
+         android:layout_height="match_parent">
+ 
++        <include layout="@layout/neon_home_empty_state" />
++
++
+         <HorizontalScrollView
+             android:id="@+id/playlist_selection_chips_scrollview"
+             android:layout_width="wrap_content"
+diff --git a/app/src/main/res/layout-sw600dp-w1240dp-land/fragment_home.xml b/app/src/main/res/layout-sw600dp-w1240dp-land/fragment_home.xml
+index 50528b7..0b14bb6 100644
+--- a/app/src/main/res/layout-sw600dp-w1240dp-land/fragment_home.xml
++++ b/app/src/main/res/layout-sw600dp-w1240dp-land/fragment_home.xml
+@@ -142,6 +142,9 @@
+         android:layout_width="match_parent"
+         android:layout_height="match_parent">
+ 
++        <include layout="@layout/neon_home_empty_state" />
++
++
+         <HorizontalScrollView
+             android:id="@+id/playlist_selection_chips_scrollview"
+             android:layout_width="wrap_content"
+diff --git a/app/src/main/res/layout-sw950dp-land/fragment_home.xml b/app/src/main/res/layout-sw950dp-land/fragment_home.xml
+index dbef4d3..b231c00 100644
+--- a/app/src/main/res/layout-sw950dp-land/fragment_home.xml
++++ b/app/src/main/res/layout-sw950dp-land/fragment_home.xml
+@@ -142,6 +142,9 @@
+         android:layout_width="match_parent"
+         android:layout_height="match_parent">
+ 
++        <include layout="@layout/neon_home_empty_state" />
++
++
+         <HorizontalScrollView
+             android:id="@+id/playlist_selection_chips_scrollview"
+             android:layout_width="wrap_content"
+diff --git a/app/src/main/res/layout/active_download_card.xml b/app/src/main/res/layout/active_download_card.xml
+index ba9d02c..c7dfd32 100644
+--- a/app/src/main/res/layout/active_download_card.xml
++++ b/app/src/main/res/layout/active_download_card.xml
+@@ -20,7 +20,8 @@
+             app:cardCornerRadius="20dp"
+             app:cardElevation="0dp"
+             android:checkable="true"
+-            app:strokeWidth="0dp"
++            app:strokeWidth="?attr/neonCardStrokeWidth"
++            app:strokeColor="?attr/neonCardStrokeColor"
+             app:cardPreventCornerOverlap="true"
+             android:layout_margin="10dp">
+ 
+diff --git a/app/src/main/res/layout/active_download_card_minified.xml b/app/src/main/res/layout/active_download_card_minified.xml
+index 9215d99..b233038 100644
+--- a/app/src/main/res/layout/active_download_card_minified.xml
++++ b/app/src/main/res/layout/active_download_card_minified.xml
+@@ -16,7 +16,7 @@
+     app:cardCornerRadius="10dp"
+     android:layout_marginVertical="10dp"
+     app:shapeAppearance="@style/ShapeAppearanceOverlay.Avatar"
+-    app:strokeWidth="0dp"
++    app:strokeWidth="?attr/neonCardStrokeWidth"
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:tools="http://schemas.android.com/tools">
+diff --git a/app/src/main/res/layout/activity_main.xml b/app/src/main/res/layout/activity_main.xml
+index 8224aab..d6a9014 100644
+--- a/app/src/main/res/layout/activity_main.xml
++++ b/app/src/main/res/layout/activity_main.xml
+@@ -34,6 +34,8 @@
+ 
+     <com.google.android.material.bottomnavigation.BottomNavigationView
+         android:id="@+id/bottomNavigationView"
++        android:layout_marginHorizontal="?attr/neonNavMargin"
++        android:layout_marginBottom="?attr/neonNavMargin"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         app:labelVisibilityMode="labeled"
